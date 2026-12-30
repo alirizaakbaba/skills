@@ -1,0 +1,6 @@
+// Server address. "//" starts a comment in xcconfig files, hence the empty $() inside URLs.
+// Set your own values in Config/Local.xcconfig (not committed).
+LUMEN_API_BASE_URL =
+LUMEN_DEV_TOKEN =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.lumen2050
+DEVELOPMENT_TEAM =

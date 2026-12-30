@@ -1,0 +1,8 @@
+// Copy to Local.xcconfig.
+// Simulator with a local server:
+LUMEN_API_BASE_URL = http:/$()/localhost:8787
+LUMEN_DEV_TOKEN = choose-a-long-random-value
+// Shipping builds:
+// LUMEN_API_BASE_URL = https:/$()/api.example.com
+// DEVELOPMENT_TEAM = XXXXXXXXXX
+// PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.lumen2050

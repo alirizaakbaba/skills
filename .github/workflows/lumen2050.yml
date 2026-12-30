@@ -1,0 +1,42 @@
+name: LUMEN 2050
+
+on:
+  push:
+    paths: ["LUMEN2050/**", ".github/workflows/lumen2050.yml"]
+  pull_request:
+    paths: ["LUMEN2050/**", ".github/workflows/lumen2050.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: LUMEN2050/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+
+  core:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path LUMEN2050/ios/LumenCore
+
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: >-
+          xcodebuild build
+          -project LUMEN2050/ios/LUMEN2050.xcodeproj
+          -scheme LUMEN2050
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
