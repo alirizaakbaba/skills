@@ -3,3 +3,6 @@ dist
 .env
 data
 test
+scripts
+compare-photos
+compare-results

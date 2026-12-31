@@ -18,6 +18,7 @@ export class ClaudeAnalyzer implements Analyzer {
   constructor(
     private readonly model: string,
     private readonly client = new Anthropic({ timeout: 90_000, maxRetries: 1 }),
+    private readonly onUsage?: (usage: Anthropic.Beta.BetaUsage) => void,
   ) {}
 
   private async run<T extends z.ZodType>(
@@ -45,6 +46,7 @@ export class ClaudeAnalyzer implements Analyzer {
       console.error("analysis failed", error instanceof Error ? error.constructor.name : "unknown", status ?? "");
       throw new ApiError(502, "analysis_failed", UNAVAILABLE);
     }
+    this.onUsage?.(response.usage);
     if (response.stop_reason === "refusal") {
       throw new ApiError(422, "declined", "Bu fotoğraf analiz edilemiyor. Farklı bir fotoğraf deneyin.");
     }

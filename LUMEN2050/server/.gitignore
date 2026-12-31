@@ -3,3 +3,6 @@ dist/
 .env
 *.pem
 data/
+# Test photos and results may show people; never commit them.
+compare-photos/
+compare-results/

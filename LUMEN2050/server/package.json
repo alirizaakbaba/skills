@@ -9,7 +9,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/test/*.test.js",
-    "start": "node dist/src/index.js"
+    "compare": "npm run build && node dist/scripts/compare.js",
+    "start":"node dist/src/index.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
