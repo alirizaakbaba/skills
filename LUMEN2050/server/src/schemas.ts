@@ -50,6 +50,29 @@ export const FoodResult = z.object({
   note: z.string(),
 });
 
+const nutrition = {
+  kcalPer100g: z.number().min(0).max(900),
+  proteinPer100g: macro,
+  carbsPer100g: macro,
+  fatPer100g: macro,
+};
+
+export const ProductIdentity = z.object({
+  usable: z.boolean(),
+  rejectionReason: z.string(),
+  brand: z.string(),
+  name: z.string(),
+  packageGrams: z.number().min(0).max(10000),
+  labelVisible: z.boolean(),
+  ...nutrition,
+});
+
+export const ProductSearch = z.object({
+  found: z.boolean(),
+  sourceUrl: z.string(),
+  ...nutrition,
+});
+
 export const ProgramResult = z.object({
   days: z.array(
     z.object({
@@ -87,6 +110,8 @@ const heightCm = z.number().min(120).max(230);
 const weightKg = z.number().min(35).max(300);
 
 export const ImageRequest = z.strictObject({ image: jpeg });
+
+export const ConfirmRequest = z.strictObject({ productId: z.string().regex(/^[0-9a-f]{64}$/) });
 
 export const BodyRequest = z.strictObject({
   image: jpeg,

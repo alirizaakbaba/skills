@@ -120,6 +120,41 @@ extension Sequence where Element == FoodResult.Item {
     public var totalMacros: Macros { reduce(Macros()) { $0 + $1.macros } }
 }
 
+public struct ProductResult: Codable, Sendable, Equatable {
+    public enum Source: String, Codable, Sendable {
+        case label, web, catalog
+
+        public var title: String {
+            switch self {
+            case .label: "Paketin etiketinden okundu"
+            case .web: "İnternetten bulundu"
+            case .catalog: "Daha önce kaydedilen ürün"
+            }
+        }
+    }
+
+    public var usable: Bool
+    public var rejectionReason: String
+    /// Empty when there is nothing new to save.
+    public var productId: String
+    public var brand: String
+    public var name: String
+    public var packageGrams: Double
+    public var kcalPer100g: Double
+    public var proteinPer100g: Double
+    public var carbsPer100g: Double
+    public var fatPer100g: Double
+    public var source: Source
+    public var sourceUrl: String
+
+    /// The eaten portion, ready to be added to the day.
+    public func item(grams: Double) -> FoodResult.Item {
+        FoodResult.Item(name: "\(brand) \(name)", grams: grams, kcalPer100g: kcalPer100g,
+                        proteinPer100g: proteinPer100g, carbsPer100g: carbsPer100g, fatPer100g: fatPer100g,
+                        confidence: source == .web ? .medium : .high)
+    }
+}
+
 public struct WorkoutPlan: Codable, Sendable, Equatable {
     public struct Exercise: Codable, Sendable, Equatable {
         public var name: String

@@ -70,6 +70,20 @@ final class APITests: XCTestCase {
         }
     }
 
+    func testLooksUpAndConfirmsProduct() async throws {
+        let found = """
+        {"usable":true,"rejectionReason":"","productId":"abc","brand":"Marka","name":"Gofret","packageGrams":36,\
+        "kcalPer100g":500,"proteinPer100g":6,"carbsPer100g":60,"fatPer100g":26,"source":"web","sourceUrl":""}
+        """
+        let replies = Replies([(200, found), (200, "{}")])
+        let api = client(replies, Authorizer())
+        let product = try await api.product(.init(image: "abc"))
+        XCTAssertEqual(product.item(grams: 36).macros.kcal, 180, accuracy: 0.001)
+        try await api.confirmProduct(product.productId)
+        let request = await replies.requests[1]
+        XCTAssertEqual(request.url?.path, "/v1/products/confirm")
+    }
+
     func testFaceScoreAndWorkoutRotation() throws {
         let face = try JSONDecoder().decode(FaceResult.self, from: Data("""
         {"usable":true,"rejectionReason":"","summary":"","regions":[

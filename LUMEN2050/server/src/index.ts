@@ -33,8 +33,13 @@ if (production) {
 }
 
 const app = createApp({
-  analyzer: new ClaudeAnalyzer(env.LUMEN_MODEL ?? "claude-opus-5-6"),
-  store: env.REDIS_URL ? new RedisStore(env.REDIS_URL) : new MemoryStore(),
+  analyzer: new ClaudeAnalyzer(
+    env.LUMEN_MODEL ?? "claude-opus-5-6",
+    undefined,
+    undefined,
+    env.LUMEN_MODEL_PRODUCT || "claude-haiku-5-5",
+  ),
+  store: env.REDIS_URL ? new RedisStore(env.REDIS_URL) : new MemoryStore(env.PRODUCTS_FILE || "data/products.json"),
   challengeSecret: env.CHALLENGE_SECRET ? Buffer.from(env.CHALLENGE_SECRET) : randomBytes(32),
   dailyLimit: Number(env.DAILY_LIMIT ?? 40),
   identity,

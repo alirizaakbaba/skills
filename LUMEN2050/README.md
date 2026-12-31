@@ -20,6 +20,10 @@ server/          analiz sunucusu (Node 22, TypeScript)
 | Antrenman programı | Claude; hedef, gün, ekipman ve odak bölgelerine göre |
 | Yiyecekler, gramaj, 100 g değerleri | Claude görsel analizi, **tahmin**; gramajı kullanıcı düzeltebilir |
 | Günlük kalori ve makro hedefi | Mifflin–St Jeor formülü |
+| Paketli ürün | Haiku ürünü tanır; değerler sırayla etiketten, kayıtlı listeden ya da internet aramasından gelir |
+
+Paketli ürün, kullanıcı onaylayınca ortak listeye kaydedilir (`PRODUCTS_FILE` ya da Redis). Listeye yalnızca
+sunucunun kendi bulduğu değerler girer; etiketten okunan değer internetten bulunanın yerine geçer.
 
 Uygulamada örnek ya da sabit veri yoktur. Sunucu ayarlanmamışsa analiz sonuç üretmez, hata gösterir.
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ScanType: String, Identifiable, CaseIterable {
-    case face, body, food
+    case face, body, food, product
 
     var id: String { rawValue }
 
@@ -10,6 +10,7 @@ enum ScanType: String, Identifiable, CaseIterable {
         case .face: "Yüz taraması"
         case .body: "Vücut taraması"
         case .food: "Yemek taraması"
+        case .product: "Paketli ürün"
         }
     }
 
@@ -18,6 +19,7 @@ enum ScanType: String, Identifiable, CaseIterable {
         case .face: "Bölge bölge bakım puanı ve öneriler"
         case .body: "Yağ oranı tahmini ve odak bölgeleri"
         case .food: "Kalori, protein, karbonhidrat ve yağ"
+        case .product: "Paketi göster, değerlerini bulalım"
         }
     }
 
@@ -26,6 +28,7 @@ enum ScanType: String, Identifiable, CaseIterable {
         case .face: "face.smiling"
         case .body: "figure.arms.open"
         case .food: "fork.knife"
+        case .product: "shippingbox"
         }
     }
 }
@@ -80,6 +83,7 @@ struct ScanHubView: View {
         case .face: FaceScanView()
         case .body: BodyScanView(profile: profile) { tab = .program }
         case .food: FoodScanView()
+        case .product: ProductScanView()
         }
     }
 }

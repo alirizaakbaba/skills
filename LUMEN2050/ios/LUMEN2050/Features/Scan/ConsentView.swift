@@ -13,7 +13,7 @@ struct ConsentView: View {
                           systemImage: "lock")
                     Label("Analizi Anthropic şirketinin Claude yapay zekâsı yapar. Anthropic verileri sınırlı bir süre (30 güne kadar) saklayabilir.",
                           systemImage: "sparkles")
-                    Label("LUMEN sunucusu fotoğraflarını saklamaz. Sonuçlar yalnızca bu telefonda tutulur.",
+                    Label("LUMEN sunucusu fotoğraflarını saklamaz. Sonuçlar yalnızca bu telefonda tutulur. Onayladığın paketli ürünlerin adı ve besin değerleri, herkes için ortak ürün listesine eklenir.",
                           systemImage: "iphone")
                     Label("Sonuçlar tahmindir; tıbbi teşhis veya tavsiye değildir.", systemImage: "cross.case")
                 }

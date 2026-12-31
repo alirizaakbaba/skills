@@ -4,6 +4,7 @@ import type { z } from "zod";
 import type { Analyzer } from "./analyzer.js";
 import { verifyAssertion, verifyAttestation, type AppIdentity } from "./appattest.js";
 import { ApiError } from "./errors.js";
+import { lookUpProduct } from "./products.js";
 import * as s from "./schemas.js";
 import type { Store } from "./store.js";
 
@@ -124,6 +125,7 @@ export function createApp(options: ServerOptions) {
     "/v1/analyze/face": (b) => { const r = parse(s.ImageRequest, b); return () => analyzer.face(r); },
     "/v1/analyze/body": (b) => { const r = parse(s.BodyRequest, b); return () => analyzer.body(r); },
     "/v1/analyze/food": (b) => { const r = parse(s.ImageRequest, b); return () => analyzer.food(r); },
+    "/v1/analyze/product": (b) => { const r = parse(s.ImageRequest, b); return () => lookUpProduct(analyzer, store, r); },
     "/v1/program": (b) => { const r = parse(s.ProgramRequest, b); return () => analyzer.program(r); },
   };
 
@@ -134,6 +136,15 @@ export function createApp(options: ServerOptions) {
       return { challenge: issueChallenge(options.challengeSecret) };
     }
     if (req.method === "POST" && path === "/v1/attest") return attest(await readBody(req));
+    if (req.method === "POST" && path === "/v1/products/confirm") {
+      const body = await readBody(req);
+      await authenticate(req, path, body);
+      const { productId } = parse(s.ConfirmRequest, body);
+      if (!(await store.confirmProduct(productId))) {
+        throw new ApiError(404, "not_found", "Ürün kaydedilemedi. Tekrar tarayın.");
+      }
+      return {};
+    }
     const prepare = Object.hasOwn(analyses, path) ? analyses[path] : undefined;
     if (req.method === "POST" && prepare) {
       const body = await readBody(req);

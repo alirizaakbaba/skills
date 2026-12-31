@@ -51,6 +51,17 @@ public struct AnalysisClient: Sendable {
         try await post("/v1/analyze/food", request)
     }
 
+    public func product(_ request: ImageRequest) async throws -> ProductResult {
+        try await post("/v1/analyze/product", request)
+    }
+
+    /// Saves a looked-up product so the next scan finds it without searching.
+    public func confirmProduct(_ id: String) async throws {
+        let _: Empty = try await post("/v1/products/confirm", ["productId": id])
+    }
+
+    private struct Empty: Decodable {}
+
     public func program(_ request: ProgramRequest) async throws -> WorkoutPlan {
         try await post("/v1/program", request)
     }

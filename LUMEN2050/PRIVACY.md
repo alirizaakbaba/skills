@@ -12,6 +12,9 @@ bilgiler (yaş, cinsiyet, boy, kilo, hedef, ekipman) sunucumuza [barındırma sa
 sağlayıcımız Anthropic'e (ABD) gönderilir. Sunucumuz fotoğrafı saklamaz. Anthropic verileri kendi politikasına göre
 en az 30 güne kadar saklayabilir: https://www.anthropic.com/legal/privacy
 
+**Paketli ürünler.** Paketli ürün taramasında marka ve ürün adı internette aranabilir. Onayladığın ürünün adı ve
+besin değerleri, seninle ilişkilendirilmeden ortak ürün listemize kaydedilir.
+
 **Güvenlik kaydı.** Kötüye kullanımı önlemek için uygulama kurulumuna özel rastgele bir anahtar ve günlük istek
 sayısı tutulur. Kimliğinle eşleştirilmez.
 
